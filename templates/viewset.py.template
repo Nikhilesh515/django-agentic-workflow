@@ -1,0 +1,17 @@
+from rest_framework import viewsets
+from rest_framework.permissions import IsAuthenticated
+
+from apps.{{app}}.models import {{ModelName}}
+from apps.{{app}}.serializers import {{ModelName}}Serializer
+from apps.{{app}}.permissions import {{PermissionClass}}
+
+
+class {{ModelName}}ViewSet(viewsets.ModelViewSet):
+    """ViewSet for {{ModelName}} CRUD operations."""
+
+    queryset = {{ModelName}}.objects.select_related({{related_fields}}).all()
+    serializer_class = {{ModelName}}Serializer
+    permission_classes = [IsAuthenticated, {{PermissionClass}}]
+    {{filterset_fields}}
+    {{search_fields}}
+    {{ordering_fields}}

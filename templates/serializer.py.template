@@ -1,0 +1,18 @@
+from rest_framework import serializers
+
+from apps.{{app}}.models import {{ModelName}}
+
+
+class {{ModelName}}Serializer(serializers.ModelSerializer):
+    """Serializer for {{ModelName}} read/write operations."""
+
+    class Meta:
+        model = {{ModelName}}
+        fields = [
+            {{fields}}
+        ]
+        read_only_fields = ["id", "created_at", "updated_at"]
+
+    def validate_{{field}}(self, value):
+        {{validation_logic}}
+        return value

@@ -1,0 +1,29 @@
+from django.db import models
+from django.utils.translation import gettext_lazy as _
+
+from apps.common.models import TimestampedModel
+
+
+class {{ModelName}}(TimestampedModel):
+    """{{One-line description}}.
+
+    Longer description if needed.
+
+    Attributes:
+        {{field}}: {{description}}.
+    """
+
+    {{field_name}} = models.{{FieldType}}(
+        {{field_options}}
+    )
+
+    class Meta:
+        verbose_name = _("{{verbose_name}}")
+        verbose_name_plural = _("{{verbose_name_plural}}")
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["{{indexed_field}}"]),
+        ]
+
+    def __str__(self) -> str:
+        return str(self.{{display_field}})

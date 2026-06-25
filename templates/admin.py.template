@@ -1,0 +1,11 @@
+from django.contrib import admin
+
+from apps.{{app}}.models import {{ModelName}}
+
+
+@admin.register({{ModelName}})
+class {{ModelName}}Admin(admin.ModelAdmin):
+    list_display = [{{list_display_fields}}]
+    list_filter = [{{list_filter_fields}}]
+    search_fields = [{{search_fields}}]
+    readonly_fields = ["id", "created_at", "updated_at"]

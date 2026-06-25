@@ -1,0 +1,23 @@
+from django.core.management.base import BaseCommand, CommandError
+
+from apps.{{app}}.services import {{Service}}
+
+
+class Command(BaseCommand):
+    help = "{{Command description}}"
+
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--{{arg}}",
+            type=str,
+            required=True,
+            help="{{Argument description}}",
+        )
+
+    def handle(self, *args, **options):
+        {{arg_value}} = options["{{arg}}"]
+        try:
+            result = {{Service}}.{{method}}({{arg_value}})
+            self.stdout.write(self.style.SUCCESS(f"Done: {result}"))
+        except {{Exception}} as exc:
+            raise CommandError(f"Failed: {exc}")
