@@ -36,6 +36,12 @@
 - Migration runs: applied migrations.
 - Configuration changes: settings overrides, feature flags.
 
+## Automatic Django/DRF Logging
+- Django's `django.request` logger automatically emits 4xx/5xx responses at WARNING/ERROR. You do not need to add explicit `logger.info` calls in views or exception handlers for standard request logging.
+- DRF's default exception handler logs `ParseError`, `NotAuthenticated`, `PermissionDenied`, etc. via the `django.request` logger.
+- A codebase with zero `logger.info(...)` in application code is NOT a logging violation — the framework is doing the work. Reviewers should check that the LOGGING dict configures handlers for `django.request`, not that every view has a logger call.
+- Explicit app-level logging (e.g., `logger.info("user %s registered", user.pk)`) is only needed for domain events that Django does not log automatically.
+
 ## What NOT to Log
 - Passwords, tokens, API keys, refresh tokens, session IDs.
 - PII: full email, phone, SSN, card numbers, addresses (redact or hash).

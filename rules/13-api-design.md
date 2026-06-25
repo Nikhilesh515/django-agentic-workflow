@@ -31,6 +31,23 @@
 - `500 Internal Server Error`: unexpected server error.
 - See `rules/11-error-handling.md` for error response shape and taxonomy.
 
+## Auth Flow Status Codes
+- **Register**
+  - `201 Created` on success (user created, return token or redirect).
+  - `400 Bad Request` if validation fails (missing fields, weak password, bad email).
+  - `409 Conflict` if the resource already exists (duplicate email/username).
+- **Login**
+  - `200 OK` on success (return token pair).
+  - `401 Unauthorized` if credentials are invalid (never `403` — the caller is not authenticated).
+  - `429 Too Many Requests` if rate-limited.
+- **Token Refresh**
+  - `200 OK` on success.
+  - `401 Unauthorized` if token is expired or revoked.
+  - `429 Too Many Requests` if rate-limited.
+- **Logout (blacklist token)**
+  - `204 No Content` on success (blacklist the refresh token).
+  - `401 Unauthorized` if caller is not authenticated.
+
 ## Idempotency
 - `GET`, `PUT`, `DELETE` are idempotent by design — ensure your implementation preserves this.
 - `POST` is non-idempotent. For idempotent creates, accept an `Idempotency-Key` header.

@@ -24,8 +24,8 @@ Write and run tests that validate the implementation matches the plan and contra
      - Check if `playwright_browser_*` tools are available in this harness
      - If NOT available, inform the user:
        "Playwright MCP tools are not available in this session.
-        Falling back to existing tests (pytest/APITestCase) only."
-       and proceed with strategy 1 only.
+        Falling back to requests-based smoke tests + existing tests."
+      and proceed with the fallback strategy below.
      - If available, load skills/playwright-e2e-testing/SKILL.md
    - Record the selected strategy (and any fallback) in 04-test-results.md
 1. Read rules/05-testing.md
@@ -55,6 +55,30 @@ Write and run tests that validate the implementation matches the plan and contra
    - E2E network request details (if Playwright MCP used)
    - Verdict: ALL PASS / FAILURES (with next action)
 
+## Playwright MCP Unavailable: Fallback Strategy
+When Playwright MCP tools are not available, do NOT write a stub that
+auto-skips. Instead:
+1. Write a `requests`-based smoke test that exercises the same flows
+   (GET endpoints return 200, POST with valid payload returns 201, auth
+   endpoints reject bad credentials with 401).
+2. The smoke test should hit a running dev server (or a test fixture
+   using DRF's `APIClient` with `force_authenticate` as a last resort).
+3. Flag the substitution explicitly in `04-test-results.md`:
+   "Playwright MCP unavailable. E2E coverage via requests-based smoke
+   test (see tests/e2e/test_smoke.py)."
+4. This ensures end-to-end verification actually runs rather than being
+   silently skipped.
+
+## Tool Substitution Policy
+If the test strategy requires a tool that is unavailable (e.g., pytest-playwright
+instead of Playwright MCP), document the substitution in `04-test-results.md`:
+- What tool was substituted
+- What capabilities are lost vs the original tool
+- Why the substitution is acceptable
+
+This prevents the situation where a less-capable tool is used and the
+team is not aware of the coverage gap.
+
 ## Outputs
 - Test files in project/
 - Test results in contexts/
@@ -68,5 +92,5 @@ Write and run tests that validate the implementation matches the plan and contra
 - E2E tests via Playwright MCP are complementary to APITestCase tests,
   not a replacement. Both verify different things.
 - Always stop the Django dev server after E2E tests, even on failure
-- If Playwright MCP tools are not available, fall back gracefully -
-  never crash the test run
+- If Playwright MCP tools are not available, write real smoke tests
+  (requests-based or APIClient-based) — never leave a skipping stub

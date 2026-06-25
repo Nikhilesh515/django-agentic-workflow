@@ -30,3 +30,11 @@ At the start of EVERY task, read:
 - Do not assume a specific tool. This workspace works in Claude Code and opencode.
 - Do not reference tool-specific syntax in rules/ or skills/.
 - Tool wrappers live in .claude/commands/ and .opencode/command/ only.
+
+## Greenfield Bootstrap
+- For a new project, use Django's own scaffolding rather than hand-writing:
+  1. `django-admin startproject config .` (creates `manage.py`, `config/settings.py`, `config/urls.py`, `wsgi.py`, `asgi.py`)
+  2. `python manage.py startapp <name>` per bounded context (default `apps.py`, `migrations/`, test runner integration)
+  3. Immediately refactor `apps/<name>/models.py` -> `apps/<name>/models/` package (one file per aggregate, per rules/01-django-core.md)
+- Rationale: conventional file content, one-line setup vs ~200 lines hand-written, future-proof against Django template changes, less to review.
+- Never hand-write `manage.py`, `settings.py`, `wsgi.py`, or `asgi.py` for greenfield; the scaffolder output is the baseline, edit only what your conventions require.

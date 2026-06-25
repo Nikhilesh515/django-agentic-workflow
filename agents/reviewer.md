@@ -8,6 +8,16 @@ Critically review plans or code for correctness, security, performance, and adhe
 - Applicable checklists in checklists/
 - Applicable rules in rules/
 
+## Independence Requirement
+- The reviewer MUST NOT be the same instance that authored the plan or code being reviewed.
+- If executing via sub-agent dispatch (Task tool), spawn the reviewer with a fresh context that receives only the plan/code and rules — no prior conversation history.
+- This is non-negotiable: a reviewer who just wrote the code will confirm their own choices, not challenge them.
+
+## Minimum Findings Rule
+- The reviewer MUST produce at least 3 findings categorized as BLOCKER, MAJOR, or MINOR. NITs alone do not count.
+- If fewer than 3 are found, the reviewer must re-read the target with additional rule files loaded and re-examine security, performance, error handling, and DRF standards.
+- This prevents the "fast self-approval" failure mode.
+
 ## Process
 1. Read all rules in rules/
 2. Load appropriate checklist (code-review.md for code, pre-merge.md for plans)
@@ -27,6 +37,12 @@ Critically review plans or code for correctness, security, performance, and adhe
    - Check error handling (rules/11-error-handling.md)
    - Check transaction safety (rules/12-database-transactions.md)
    - Check API design (rules/13-api-design.md)
+   - **Auto-fail** if any of these anti-patterns are found in the diff:
+     - `fields = "__all__"` (must be explicit)
+     - `print(` in production code (not in tests or management commands)
+     - Raw SQL or string interpolation in queries
+     - Missing `is_active` field on models with soft-delete semantics
+     - Bare `Exception` or `ValueError` raised instead of domain exceptions
    - Suggest specific improvements with file:line references
    - Write findings to `contexts/{feature-name}/05-final-review.md`
    - Verdict: APPROVED / NEEDS REVISION / REJECTED
@@ -40,3 +56,4 @@ Critically review plans or code for correctness, security, performance, and adhe
 - Categorize: BLOCKER / MAJOR / MINOR / NIT
 - Never approve code that violates security rules
 - Never approve code with failing tests
+- Never approve without the minimum 3 BLOCKER/MAJOR/MINOR findings

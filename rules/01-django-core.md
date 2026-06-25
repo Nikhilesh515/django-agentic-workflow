@@ -53,3 +53,10 @@
 - Management commands in `apps/<app>/management/commands/`.
 - Command class names end with `Command`.
 - Use `BaseCommand`; handle `--noinput` correctly.
+
+## Error Code Registries
+- One registry per app at `apps/<app>/error_codes.py` (do NOT centralize all codes in `apps/common/`).
+- Codes are namespaced `<app>_<error>` (e.g., `GAME_REVIEW_DUPLICATE`, `AUTH_TOKEN_EXPIRED`). The `<app>_` prefix is mandatory and unique per app.
+- Never define the same code in two registries. If a code is shared across apps, it belongs to the app that owns the domain concept, and other apps reference it by import — not redefinition.
+- A single shared registry may live in `apps/common/error_codes.py` ONLY for cross-cutting codes (e.g., `COMMON_PARSE_ERROR`, `COMMON_THROTTLED`) that no single app owns; domain codes never live there.
+- Document each code with a one-line docstring in the registry constant.
