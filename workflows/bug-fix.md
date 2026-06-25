@@ -23,6 +23,8 @@
 5. **tester** -> `05-test-results.md`
    - Confirms regression test now passes
    - Confirms no regressions in the full suite
+   - Step 0: asks user for test strategy (existing / Playwright MCP / both)
+     - If Playwright MCP selected but tools unavailable: informs user, falls back
    - Skill: skills/verification-before-completion/SKILL.md
 
 6. **Orchestrator summary**

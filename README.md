@@ -107,6 +107,7 @@ full list and the "When to Load" section of each `skills/*/SKILL.md`.
 - `drf-spectacular` — @extend_schema, OpenAPI generation, error response docs
 - `caching-strategy` — cache key design, invalidation, stampede prevention, TTL
 - `data-migrations` — RunPython, idempotency, batched processing, downtime-free strategy
+- `playwright-e2e-testing` — browser E2E via Playwright MCP, test strategy selection, visual evidence
 
 The process skills are advisory; they do not hard-block the way the
 upstream Superpowers hooks do. The user can override.

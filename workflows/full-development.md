@@ -27,7 +27,9 @@ End-to-end pipeline for a new feature. Use this for any non-trivial change.
 
 4. **tester** -> `04-test-results.md`
    - Inputs: `01-plan.md` (test plan), `03-implementation.md`
-   - Output: test results
+   - Step 0: asks user for test strategy (existing / Playwright MCP / both)
+     - If Playwright MCP selected but tools unavailable: informs user, falls back
+   - Output: test results (with screenshots + network evidence if E2E)
    - On failures: route to `debugger` or back to `implementer`
 
 5. **reviewer (code)** -> `05-final-review.md`

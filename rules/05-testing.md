@@ -47,3 +47,23 @@ For every serializer:
 - Valid input passes
 - Each field's invalid input fails with correct error code
 - Object-level validation logic
+
+## E2E Testing (Playwright MCP)
+- E2E tests COMPLEMENT (not replace) unit and API tests
+- Use Playwright MCP for: full-stack smoke tests, auth flow verification,
+  visual evidence (screenshots), browsable API UI testing, full CRUD cycle
+- Prerequisites: Django dev server running (tester agent starts/stops it)
+- The tester agent asks the user which test strategy to use:
+  1) Existing tests (pytest/APITestCase)
+  2) Playwright MCP (browser E2E)
+  3) Both
+- If Playwright MCP tools are not available in the harness, inform the
+  user and fall back to existing tests only - never crash the test run
+- E2E test results (screenshots, network requests) go in
+  `contexts/{feature-name}/04-test-results.md` alongside unit test results
+- Screenshots saved to `contexts/{feature-name}/screenshots/`
+- E2E tests verify the full stack (server, middleware, auth, serializer,
+  view, URL routing, database) - they are less isolated than unit tests
+  but catch integration issues unit tests miss
+- E2E tests are NOT a substitute for the 80% coverage requirement (rules/05-testing.md:4);
+  coverage is measured by unit/API tests only

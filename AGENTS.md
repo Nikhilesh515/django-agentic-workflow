@@ -55,6 +55,7 @@ Read in order: rules/00-global.md -> rules/14-ci-cd.md
 - Generating OpenAPI schema -> skills/drf-spectacular/SKILL.md
 - Implementing caching -> skills/caching-strategy/SKILL.md
 - Writing data migrations -> skills/data-migrations/SKILL.md
+- E2E browser testing via Playwright MCP -> skills/playwright-e2e-testing/SKILL.md
 
 ## Skills Attribution
 The nine process skills (`brainstorming`, `test-driven-development`,
